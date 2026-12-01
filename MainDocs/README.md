@@ -36,8 +36,8 @@
 | `CLAUDE.md` | คู่มือประจำโปรเจกต์ + import กฎเหล็ก, GLOSSARY, LESSONS | ทุก session |
 | `MainDocs/CORE-RULES.md` | กฎเหล็ก 7 ข้อ | ทุก session (ผ่าน import) |
 | `GLOSSARY.md` / `LESSONS-LEARNED.md` | คำศัพท์โปรเจกต์ / บทเรียนที่ใช้ซ้ำได้ | ทุก session (ผ่าน import) |
-| `.claude/rules/code-quality.md` | ชี้ไปที่ De Morgan / Naming / Refactor | เมื่อแตะไฟล์โค้ด |
-| `.claude/rules/stack/NN-*.md` | ชี้ไปที่ Review Checklist ของแต่ละภาษา | เมื่อแตะไฟล์ภาษานั้น (`22-git` โหลดทุก session) |
+| `.claude/rules/code-quality.md` | สรุปข้อบังคับ De Morgan / Naming / Refactor (~20 บรรทัด) + ลิงก์ไปต้นฉบับ | เมื่อแตะไฟล์โค้ด |
+| `.claude/rules/stack/NN-*.md` | Review Checklist 10 ข้อของแต่ละภาษา (คัดจาก handbook) + ลิงก์ไปบทเรียนเต็ม | เมื่อแตะไฟล์ภาษานั้น (`22-git` โหลดทุก session) |
 | `MainDocs/DeMorgansLaws.md`, `NamingAndStructureGuide.md`, `REFACTORCODE.md` | กฎเขียนโค้ด (ต้นฉบับ) | agent เปิดอ่านตามที่ rule ชี้ |
 | `MainDocs/TECHSTACK.md` | stack ที่อนุญาต + stack ของโปรเจกต์นี้ | ใช้ตอน `/project-starter` และรีวิว |
 | `MainDocs/good-code-bad-code-handbook/` | คู่มือ Good/Bad Code 27 tracks + `CHECKLIST.md` | agent เปิดอ่านเมื่อต้องการรายละเอียด |
@@ -51,9 +51,10 @@
 
 ## 3. วิธีแก้กฎ
 
-- **แก้กฎ:** แก้ที่ไฟล์ใน `MainDocs/` เท่านั้น ไฟล์ใน `.claude/rules/` เป็นตัวชี้ จึงไม่ต้องแก้ตาม (ยกเว้นเปลี่ยนชื่อไฟล์หรือชื่อหัวข้อ)
+- **แก้กฎ:** แก้ที่ไฟล์ใน `MainDocs/` เป็นต้นฉบับ แล้ว **อัปเดตสรุปใน `.claude/rules/code-quality.md` ให้ตรงกัน** (ไฟล์นี้ถูกโหลดจริงตอนเขียนโค้ด ส่วน MainDocs ถูกเปิดเมื่อต้องการตัวอย่าง) — ขอให้ agent ทำให้ได้ เช่น "แก้ DeMorgansLaws.md แล้ว sync code-quality.md ด้วย"
+- **Checklist ใน `.claude/rules/stack/`** คัดมาจากหัวข้อ "Review Checklist" ของ handbook ถ้าแก้ handbook ต้องคัดลอก checklist ใหม่ไปทับด้วย
 - **แก้ที่ template ต้นฉบับ** (โฟลเดอร์ `agents-skills`) ถ้าอยากให้โปรเจกต์ใหม่ได้กฎใหม่ โปรเจกต์ที่คัดลอกไปแล้วจะไม่เปลี่ยนตาม ต้องคัดลอกไฟล์ที่แก้ไปทับเอง
-- **เพิ่ม track ใหม่:** เพิ่มไฟล์ handbook + ไฟล์ rule ใน `.claude/rules/stack/` (คัดลอกไฟล์ที่มีอยู่แล้วไปแก้ `paths:` และชื่อ) + แถวใน `TECHSTACK.md`
+- **เพิ่ม track ใหม่:** เพิ่มไฟล์ handbook (ต้องมีหัวข้อ `## Review Checklist`) + ไฟล์ rule ใน `.claude/rules/stack/` (คัดลอกไฟล์ที่มีอยู่แล้วไปแก้ `paths:`, ชื่อ และ checklist) + แถวใน `TECHSTACK.md` + เพิ่มจำนวนไฟล์ที่ `/new-project` ตรวจ (ปัจจุบัน 27)
 - ตรงไหนที่มีกล่อง **📌 โปรเจกต์ใหม่** ให้อัปเดตตัวอย่างให้ตรงกับโปรเจกต์จริง
 
 ---
@@ -62,12 +63,12 @@
 
 | กลุ่ม | คำสั่ง (ทั้งใน Bash และ PowerShell) |
 |---|---|
-| Git ที่เปลี่ยนสถานะ | `git commit`, `git push`, `git reset`, `git branch`, `git checkout`, `git merge`, `git rebase` |
-| Database CLI | `psql`, `mysql`, `sqlite3`, `mongosh` |
+| Git ที่เปลี่ยนสถานะหรือทิ้งงาน | `git add`, `git commit`, `git push`, `git reset`, `git restore`, `git clean`, `git stash`, `git branch`, `git checkout`, `git switch`, `git merge`, `git rebase`, `git cherry-pick`, `git revert`, `git tag`, `git rm`, `git mv`, และ `git -C ...` ทุกรูปแบบ |
+| Database CLI | `psql`, `mysql`, `sqlite3`, `sqlcmd`, `mongosh`, `redis-cli` |
 
-- **ไม่บล็อก:** `git status`, `git diff`, `git log`, `git show`
+- **ไม่บล็อก:** `git status`, `git diff`, `git log`, `git show` (ใช้แบบ `cd` เข้าโฟลเดอร์ ไม่ใช้ `-C`)
 - คำสั่งประกอบ เช่น `cd src && git commit` ถูกบล็อกด้วย
-- **ข้อจำกัด:** รูปแบบที่ไม่ได้ขึ้นต้นด้วยชื่อคำสั่งตรงๆ เช่น `git -C path commit` อาจหลุดได้ ส่วนนี้มี CORE-RULES ข้อ 4–5 ช่วยกันอีกชั้น
+- **ข้อจำกัด:** deny จับจากข้อความคำสั่ง ไม่ใช่ทุกทางที่เรียกโปรแกรมได้ (เช่น เรียกผ่านสคริปต์อื่น) จึงเป็นรั้วกันพลาด ไม่ใช่ระบบความปลอดภัย ส่วนที่เหลือมี CORE-RULES ข้อ 4–5 ช่วยกันอีกชั้น
 - การบล็อกนี้มีผลกับตัวโฟลเดอร์ `agents-skills` ด้วย ถ้าเปิดในโฟลเดอร์นี้ คุณเป็นคน commit เองเสมอ
 
 ---
@@ -87,6 +88,6 @@
 
 - **Template แบบคัดลอก:** แต่ละโปรเจกต์มีกฎติดตัว ใช้ได้ทุกเครื่องโดยไม่ต้องติดตั้ง
 - **`CLAUDE.md` สั้น + rules แยกตามชนิดไฟล์:** ถ้ารวมทุกอย่างไว้ไฟล์เดียว กฎยิ่งยาว agent ยิ่งทำตามได้น้อยลง การแบ่งชั้นทำให้โหลดเฉพาะสิ่งที่เกี่ยวกับงานตรงหน้า
-- **rule ชี้ไป MainDocs ไม่คัดลอกเนื้อหา:** เนื้อหามีที่เดียว แก้ครั้งเดียวไม่มีไฟล์ซ้ำที่ต้องตามแก้
-- **handbook เปิดอ่านเมื่อต้องการ:** 17,000 บรรทัดใหญ่เกินกว่าจะโหลดทุกครั้ง
+- **rule มีเนื้อหาจริงแบบสั้น ไม่ใช่แค่ตัวชี้:** ถ้า rule แค่ชี้ไปไฟล์ใหญ่ agent ต้องอ่าน handbook 500–900 บรรทัดเพื่อหา checklist 10 ข้อ ซึ่งสิ้นเปลืองและมักถูกข้าม การใส่ checklist/สรุปไว้ใน rule ทำให้กฎอยู่ตรงหน้า agent ทันที แลกกับต้อง sync เมื่อแก้ต้นฉบับ
+- **handbook เปิดอ่านเมื่อต้องการตัวอย่าง:** 17,000 บรรทัดใหญ่เกินกว่าจะโหลดทุกครั้ง
 - **`settings.json` ไฟล์เดียว:** กฎใน markdown เป็นแค่คำแนะนำ ส่วน deny คือสิ่งที่ Claude Code บังคับใช้จริง จึงใช้กับกฎที่ห้ามพลาด (Git / ฐานข้อมูล) โดยไม่ต้องมีสคริปต์

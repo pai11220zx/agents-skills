@@ -4,11 +4,25 @@ paths:
 ---
 # คุณภาพโค้ดทั่วไป (ทุกภาษา)
 
-ก่อนเขียน แก้ หรือรีวิวโค้ด ให้อ่านและทำตาม:
+> สรุปข้อบังคับจาก MainDocs (ต้นฉบับ) — ถ้าแก้ไฟล์ต้นฉบับ ต้องอัปเดตสรุปนี้ให้ตรงกัน
+> ต้องการตัวอย่างเต็ม: [DeMorgansLaws.md](../../MainDocs/DeMorgansLaws.md) · [NamingAndStructureGuide.md](../../MainDocs/NamingAndStructureGuide.md) · [REFACTORCODE.md](../../MainDocs/REFACTORCODE.md)
 
-1. [MainDocs/DeMorgansLaws.md](../../MainDocs/DeMorgansLaws.md): หัวข้อ "กฎข้อบังคับที่ 1: De Morgan's Laws" และ "กฎข้อบังคับที่ 2: Early Return Pattern"
-2. [MainDocs/NamingAndStructureGuide.md](../../MainDocs/NamingAndStructureGuide.md): หัวข้อ "กฎการตั้งชื่อตามหมวดหมู่" และ "สถาปัตยกรรมโครงสร้างโปรเจกต์"
-3. [MainDocs/REFACTORCODE.md](../../MainDocs/REFACTORCODE.md): ก่อนบอกว่างานเสร็จ ให้ผ่าน "รายการตรวจสอบก่อนยอมรับโค้ด"
+## เงื่อนไขและ Flow ([DeMorgansLaws.md](../../MainDocs/DeMorgansLaws.md))
+- ห้าม `!(A && B)` / `!(A || B)` / `not (a and b)` / `not (a or b)` → กระจาย NOT เข้าไป: `!A || !B`, `!A && !B`
+- เวลากระจาย NOT ต้องกลับเครื่องหมาย: `===`↔`!==`, `>`↔`<=`, `<`↔`>=`, `is`↔`is not`, `in`↔`not in`
+- ห้าม if ซ้อนลึก → ใช้ Early Return / Guard Clause ดักกรณีผิดก่อน แล้วปล่อย Happy Path ไว้ล่างสุดแบบแบนราบ
 
-กฎตามภาษาอยู่ใน `.claude/rules/stack/` (โหลดเองเมื่อแตะไฟล์ภาษานั้น)
-ถ้ากฎตามภาษาขัดกับไฟล์ด้านบน ให้ยึดไฟล์ด้านบนและแจ้งผู้ใช้
+## การตั้งชื่อและโครงสร้าง ([NamingAndStructureGuide.md](../../MainDocs/NamingAndStructureGuide.md))
+- Python: ไฟล์/ฟังก์ชัน/ตัวแปร `snake_case`, คลาส/Exception `PascalCase` · React component `PascalCase.tsx`, helper `camelCase.ts` · ภาษาอื่นตาม convention ของภาษานั้น
+- ฟังก์ชันขึ้นต้นด้วยคำกริยา · Boolean ขึ้นต้นด้วย `is_`/`has_`/`can_` (Python) หรือ `is`/`has`/`can` (TS)
+- ห้ามชื่อไร้ความหมาย (`x`, `tmp`, `data`) — ใช้ชื่อตามโดเมนและตาม [GLOSSARY.md](../../GLOSSARY.md)
+- โครงสร้าง Flat ไม่ซ้อนโฟลเดอร์ลึกโดยไม่จำเป็น
+
+## ก่อนบอกว่างานเสร็จ ([REFACTORCODE.md](../../MainDocs/REFACTORCODE.md))
+- มี Type Hints / Type ชัดเจนที่ Module Boundary · ไม่มี `any` / `as any`
+- ไม่มี Mutable Default Arguments · ใช้ Context Manager + `encoding="utf-8"` กับ File I/O
+- ดัก Exception แบบเจาะจง + `raise ... from error` (ห้าม `except Exception:` กลืน error)
+- ข้อมูลภายในใช้ dataclass / interface ไม่ส่ง dict คีย์ลอยๆ · React: ใช้ Derived State แทน sync ผ่าน `useEffect`, แยก component ที่เกิน ~300 บรรทัด
+- รันเทสแล้วผ่าน (คำสั่งอยู่ใน CLAUDE.md)
+
+กฎตามภาษาอยู่ใน `.claude/rules/stack/` (โหลดเองเมื่อแตะไฟล์ภาษานั้น) ถ้าขัดกับไฟล์นี้ ให้ยึดไฟล์นี้และแจ้งผู้ใช้

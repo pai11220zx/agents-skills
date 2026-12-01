@@ -19,7 +19,7 @@ description: รีวิวการเปลี่ยนแปลงล่า�
 2. [MainDocs/DeMorgansLaws.md](../../../MainDocs/DeMorgansLaws.md): หา `!(...)` / `not (...)` และ if ที่ซ้อนลึก
 3. [MainDocs/NamingAndStructureGuide.md](../../../MainDocs/NamingAndStructureGuide.md): ชื่อไฟล์, ชื่อฟังก์ชัน/ตัวแปร, Boolean prefix, ความลึกของโฟลเดอร์
 4. [MainDocs/REFACTORCODE.md](../../../MainDocs/REFACTORCODE.md): รายการตรวจสอบก่อนยอมรับโค้ด
-5. หัวข้อ "Review Checklist" ของ track ที่ตรงกับนามสกุลไฟล์ (ดูการจับคู่ใน [MainDocs/TECHSTACK.md](../../../MainDocs/TECHSTACK.md))
+5. Review Checklist ของ track ที่ตรงกับไฟล์: อ่านจาก `.claude/rules/stack/NN-*.md` (สั้น มี 10 ข้อ) ดูว่าไฟล์ไหนตรง track ไหนจาก Globs ใน [MainDocs/TECHSTACK.md](../../../MainDocs/TECHSTACK.md) และเปิด handbook เฉพาะข้อที่ต้องการตัวอย่าง
 6. ความลับที่อาจหลุด (`.env`, key, token) และ `.gitignore`
 
 ## ขั้นที่ 3: รายงาน (ภาษาไทย)

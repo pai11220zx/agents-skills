@@ -7,6 +7,9 @@
 secrets/
 credentials*.json
 
+# Claude Code (ค่าส่วนตัวของแต่ละเครื่อง — ไม่แชร์)
+.claude/settings.local.json
+
 # Python
 __pycache__/
 *.py[cod]
@@ -24,6 +27,7 @@ dist/
 build/
 .vite/
 *.tsbuildinfo
+coverage/
 
 # Logs & OS
 *.log

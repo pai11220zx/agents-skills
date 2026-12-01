@@ -1,7 +1,7 @@
 # 🧰 Tech Stack ที่อนุญาต (TECHSTACK)
 
 แต่ละโปรเจกต์เลือก stack ของตัวเองตอนเริ่มต้นด้วย `/project-starter` โดยเลือกจากรายการในไฟล์นี้
-แต่ละ track มีคู่มือใน handbook และไฟล์ rule ใน `.claude/rules/stack/` ซึ่งโหลดเองเมื่อแตะไฟล์ที่ตรงกับ Globs
+แต่ละ track มีคู่มือใน handbook และไฟล์ rule ใน `.claude/rules/stack/` (มี Review Checklist 10 ข้อในตัว) ซึ่งโหลดเองเมื่อแตะไฟล์ที่ตรงกับ Globs
 track ที่โปรเจกต์ไม่ได้ใช้ ให้ลบทั้งไฟล์ handbook และไฟล์ rule ออกเป็นคู่ แล้วลบแถวในตารางนี้ (`/project-starter` ทำให้หลังผู้ใช้ยืนยัน)
 ต้องการเพิ่ม track ใหม่ ให้เพิ่ม 3 อย่าง: ไฟล์ handbook + ไฟล์ rule + แถวในตารางนี้
 
