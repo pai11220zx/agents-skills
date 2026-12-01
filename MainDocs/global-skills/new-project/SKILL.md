@@ -28,32 +28,27 @@ disable-model-invocation: true
 - `MainDocs/global-skills/` (ต้นฉบับของ skill นี้ ไม่ต้องไปอยู่ในทุกโปรเจกต์)
 - ไฟล์ที่ผู้ใช้เลือกข้ามในขั้นที่ 1
 
-ตัวอย่างคำสั่ง (PowerShell) สำหรับปลายทางที่ว่าง:
+ตัวอย่างคำสั่ง (PowerShell) สำหรับปลายทางที่ว่าง — ใช้ path แบบเต็มเสมอ ไม่พึ่ง `.`:
 
 ```powershell
 $template = 'C:\agents-skills'
-$exclude = @('.git')
-Get-ChildItem -LiteralPath $template -Force | Where-Object { $exclude -notcontains $_.Name } |
-  Copy-Item -Destination . -Recurse
-Remove-Item -LiteralPath '.\MainDocs\global-skills' -Recurse -Force -ErrorAction SilentlyContinue
-Remove-Item -LiteralPath '.\.claude\settings.local.json' -Force -ErrorAction SilentlyContinue
+$dest = (Get-Location).Path   # โฟลเดอร์โปรเจกต์ที่เปิดอยู่ — ตรวจแล้วในขั้นที่ 1 ว่าไม่ใช่ $template
+Get-ChildItem -LiteralPath $template -Force | Where-Object { $_.Name -ne '.git' } |
+  Copy-Item -Destination $dest -Recurse
+Remove-Item -LiteralPath (Join-Path $dest 'MainDocs\global-skills') -Recurse -Force -ErrorAction SilentlyContinue
+Remove-Item -LiteralPath (Join-Path $dest '.claude\settings.local.json') -Force -ErrorAction SilentlyContinue
 ```
 
 ## ขั้นที่ 3: ตรวจว่าคัดลอกครบ
 
-ต้องมีครบทุกรายการ ถ้าขาดให้แจ้งผู้ใช้และหยุด:
-- `CLAUDE.md`
-- `.claude/settings.json`
-- `.claude/rules/code-quality.md` และ `.claude/rules/stack/` (27 ไฟล์)
-- `.claude/skills/project-starter/SKILL.md`
-- `MainDocs/CORE-RULES.md`, `MainDocs/TECHSTACK.md`, `MainDocs/good-code-bad-code-handbook/`
+เทียบกับ template จริง (ไม่ใช้จำนวนตายตัว) ถ้าขาดให้แจ้งรายชื่อและหยุด:
+- ไฟล์ทุกไฟล์ใน template (ยกเว้น `.git/`, `MainDocs/global-skills/`, `.claude/settings.local.json` และไฟล์ที่ผู้ใช้เลือกข้าม) ต้องมีในปลายทาง — เทียบด้วยการนับและรายชื่อไฟล์ เช่น จำนวนไฟล์ใน `.claude/rules/stack/` และโฟลเดอร์ใน `.claude/skills/` ต้องเท่ากับของ template
+- ตรวจเฉพาะตัวสำคัญให้แน่ใจ: `CLAUDE.md`, `GLOSSARY.md`, `LESSONS-LEARNED.md`, `.gitignore`, `.claude/settings.json` (เป็น JSON ที่ถูกต้อง), `.claude/skills/project-starter/SKILL.md`, `MainDocs/CORE-RULES.md`, `docs/sql/README.md`
 
 ## ขั้นที่ 4: ตั้งค่าโปรเจกต์ต่อทันที
 
-อ่าน `.claude/skills/project-starter/SKILL.md` ที่เพิ่งคัดลอกมา แล้วทำตามทุกขั้นตอนใน session นี้เลย (ไม่ต้องให้ผู้ใช้พิมพ์ `/project-starter` เอง) และข้าม "ขั้นที่ 0 ข้อ 1" ของ project-starter เพราะตรวจไปแล้วในขั้นที่ 1 ของ skill นี้
+อ่าน `.claude/skills/project-starter/SKILL.md` ที่เพิ่งคัดลอกมา (skill นี้ตั้ง `disable-model-invocation` ไว้ จึงต้องเปิดอ่านไฟล์เอง) แล้วทำตามทุกขั้นตอนใน session นี้เลย (ไม่ต้องให้ผู้ใช้พิมพ์ `/project-starter` เอง) และข้าม "ขั้นที่ 0 ข้อ 1" ของ project-starter เพราะตรวจไปแล้วในขั้นที่ 1 ของ skill นี้
 
 ## ขั้นที่ 5: ปิดงาน
 
-บอกผู้ใช้ว่า:
-1. ให้ **ปิดแล้วเปิด session ใหม่** ในโฟลเดอร์นี้หนึ่งครั้ง เพื่อให้ Claude Code โหลด `CLAUDE.md`, rules และการบล็อกคำสั่งใน `.claude/settings.json` ครบ
-2. ถ้าต้องการใช้ git ให้รัน `git init` เอง (agent ห้ามรันคำสั่ง git ที่เปลี่ยนสถานะ)
+หลังสรุปของ project-starter (ซึ่งเตือนเรื่อง `git init` แล้ว) ให้บอกเพิ่มเพียงข้อเดียว: **ปิดแล้วเปิด session ใหม่** ในโฟลเดอร์นี้หนึ่งครั้ง เพื่อให้ Claude Code โหลด `CLAUDE.md`, rules และการบล็อกคำสั่งใน `.claude/settings.json` ครบ

@@ -1,6 +1,33 @@
 {
+  "env": {
+    "CLAUDE_CODE_GLOB_NO_IGNORE": "false"
+  },
   "permissions": {
     "deny": [
+      "Read(./**/node_modules/**/*)",
+      "Read(./**/.venv/**/*)",
+      "Read(./**/venv/**/*)",
+      "Read(./**/__pycache__/**/*)",
+      "Read(./**/dist/**/*)",
+      "Read(./**/build/**/*)",
+      "Read(./**/.next/**/*)",
+      "Read(./**/coverage/**/*)",
+      "Read(./**/*.min.js)",
+      "Read(./**/*.min.css)",
+      "Read(./**/*.map)",
+      "Read(./**/package-lock.json)",
+      "Read(./**/pnpm-lock.yaml)",
+      "Read(./**/yarn.lock)",
+      "Read(./**/poetry.lock)",
+      "Read(./**/uv.lock)",
+      "Read(./**/.env)",
+      "Read(./**/.env.local)",
+      "Read(./**/.env.*.local)",
+      "Read(./**/.env.development)",
+      "Read(./**/.env.production)",
+      "Read(./**/.env.test)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.key)",
       "Bash(git -C *)",
       "Bash(git add *)",
       "Bash(git commit *)",

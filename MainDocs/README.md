@@ -34,15 +34,16 @@
 | ไฟล์ / โฟลเดอร์ | หน้าที่ | โหลดเมื่อไร |
 |---|---|---|
 | `CLAUDE.md` | คู่มือประจำโปรเจกต์ + import กฎเหล็ก, GLOSSARY, LESSONS | ทุก session |
-| `MainDocs/CORE-RULES.md` | กฎเหล็ก 7 ข้อ | ทุก session (ผ่าน import) |
+| `MainDocs/CORE-RULES.md` | กฎเหล็ก 8 ข้อ | ทุก session (ผ่าน import) |
+| `MainDocs/TOKEN-SAVING.md` | คู่มือประหยัด token + ตาราง Read deny ตาม stack | ใช้ตอน `/project-starter` และให้ผู้ใช้อ่าน |
 | `GLOSSARY.md` / `LESSONS-LEARNED.md` | คำศัพท์โปรเจกต์ / บทเรียนที่ใช้ซ้ำได้ | ทุก session (ผ่าน import) |
 | `.claude/rules/code-quality.md` | สรุปข้อบังคับ De Morgan / Naming / Refactor (~20 บรรทัด) + ลิงก์ไปต้นฉบับ | เมื่อแตะไฟล์โค้ด |
 | `.claude/rules/stack/NN-*.md` | Review Checklist 10 ข้อของแต่ละภาษา (คัดจาก handbook) + ลิงก์ไปบทเรียนเต็ม | เมื่อแตะไฟล์ภาษานั้น (`22-git` โหลดทุก session) |
 | `MainDocs/DeMorgansLaws.md`, `NamingAndStructureGuide.md`, `REFACTORCODE.md` | กฎเขียนโค้ด (ต้นฉบับ) | agent เปิดอ่านตามที่ rule ชี้ |
 | `MainDocs/TECHSTACK.md` | stack ที่อนุญาต + stack ของโปรเจกต์นี้ | ใช้ตอน `/project-starter` และรีวิว |
 | `MainDocs/good-code-bad-code-handbook/` | คู่มือ Good/Bad Code 27 tracks + `CHECKLIST.md` | agent เปิดอ่านเมื่อต้องการรายละเอียด |
-| `.claude/settings.json` | บล็อกคำสั่งอันตราย | Claude Code บังคับใช้ตลอด |
-| `.claude/skills/` | `/project-starter`, `/review-against-standards`, `/record-lesson` | เมื่อเรียกใช้ |
+| `.claude/settings.json` | บล็อกคำสั่งอันตราย + บล็อกการอ่านโฟลเดอร์ใหญ่/ความลับ + ให้ Glob ข้ามไฟล์ใน `.gitignore` | Claude Code บังคับใช้ตลอด |
+| `.claude/skills/` | `/project-starter`, `/review-against-standards`, `/record-lesson`, `/sync-template` | เมื่อเรียกใช้ |
 | `docs/sql/` | ที่วาง SQL ให้ผู้ใช้ตรวจและรันเอง | — |
 | `MainDocs/global-skills/new-project/` | ต้นฉบับ skill `/new-project` (มีเฉพาะใน template ไม่คัดลอกเข้าโปรเจกต์) | เมื่อพิมพ์ `/new-project` ในโฟลเดอร์ใดก็ได้ |
 | `.gitignore` | กันไฟล์ลับและไฟล์ build ขึ้น Git | — |
@@ -51,10 +52,11 @@
 
 ## 3. วิธีแก้กฎ
 
-- **แก้กฎ:** แก้ที่ไฟล์ใน `MainDocs/` เป็นต้นฉบับ แล้ว **อัปเดตสรุปใน `.claude/rules/code-quality.md` ให้ตรงกัน** (ไฟล์นี้ถูกโหลดจริงตอนเขียนโค้ด ส่วน MainDocs ถูกเปิดเมื่อต้องการตัวอย่าง) — ขอให้ agent ทำให้ได้ เช่น "แก้ DeMorgansLaws.md แล้ว sync code-quality.md ด้วย"
+- **แก้กฎ:** แก้ที่ไฟล์ใน `MainDocs/` เป็นต้นฉบับ แล้ว **อัปเดตสรุปใน `.claude/rules/code-quality.md` ให้ตรงกัน** และเปลี่ยนวันที่ "sync ล่าสุด" ในหัวไฟล์นั้น (ไฟล์นี้ถูกโหลดจริงตอนเขียนโค้ด ส่วน MainDocs ถูกเปิดเมื่อต้องการตัวอย่าง) — ขอให้ agent ทำให้ได้ เช่น "แก้ DeMorgansLaws.md แล้ว sync code-quality.md ด้วย"
+  - **ตรวจว่า sync หรือยัง:** ถ้าวันที่แก้ล่าสุดของไฟล์ใน MainDocs ใหม่กว่าวันที่ "sync ล่าสุด" แปลว่ายังไม่ได้ sync
 - **Checklist ใน `.claude/rules/stack/`** คัดมาจากหัวข้อ "Review Checklist" ของ handbook ถ้าแก้ handbook ต้องคัดลอก checklist ใหม่ไปทับด้วย
-- **แก้ที่ template ต้นฉบับ** (โฟลเดอร์ `agents-skills`) ถ้าอยากให้โปรเจกต์ใหม่ได้กฎใหม่ โปรเจกต์ที่คัดลอกไปแล้วจะไม่เปลี่ยนตาม ต้องคัดลอกไฟล์ที่แก้ไปทับเอง
-- **เพิ่ม track ใหม่:** เพิ่มไฟล์ handbook (ต้องมีหัวข้อ `## Review Checklist`) + ไฟล์ rule ใน `.claude/rules/stack/` (คัดลอกไฟล์ที่มีอยู่แล้วไปแก้ `paths:`, ชื่อ และ checklist) + แถวใน `TECHSTACK.md` + เพิ่มจำนวนไฟล์ที่ `/new-project` ตรวจ (ปัจจุบัน 27)
+- **แก้ที่ template ต้นฉบับ** (โฟลเดอร์ `agents-skills`) ถ้าอยากให้โปรเจกต์ใหม่ได้กฎใหม่ ส่วนโปรเจกต์ที่สร้างไปแล้ว ให้เปิดโปรเจกต์นั้นแล้วพิมพ์ `/sync-template` เพื่อดึงกฎใหม่ (ไม่แตะ CLAUDE.md, GLOSSARY, LESSONS, TECHSTACK ที่กรอกไว้)
+- **เพิ่ม track ใหม่:** เพิ่มไฟล์ handbook (ต้องมีหัวข้อ `## Review Checklist`) + ไฟล์ rule ใน `.claude/rules/stack/` (คัดลอกไฟล์ที่มีอยู่แล้วไปแก้ `paths:`, ชื่อ และ checklist) + แถวใน `TECHSTACK.md` (`/new-project` เทียบจำนวนไฟล์กับ template เอง ไม่ต้องแก้)
 - ตรงไหนที่มีกล่อง **📌 โปรเจกต์ใหม่** ให้อัปเดตตัวอย่างให้ตรงกับโปรเจกต์จริง
 
 ---
@@ -65,10 +67,13 @@
 |---|---|
 | Git ที่เปลี่ยนสถานะหรือทิ้งงาน | `git add`, `git commit`, `git push`, `git reset`, `git restore`, `git clean`, `git stash`, `git branch`, `git checkout`, `git switch`, `git merge`, `git rebase`, `git cherry-pick`, `git revert`, `git tag`, `git rm`, `git mv`, และ `git -C ...` ทุกรูปแบบ |
 | Database CLI | `psql`, `mysql`, `sqlite3`, `sqlcmd`, `mongosh`, `redis-cli` |
+| อ่าน/แก้ไฟล์ (`Read` deny — ประหยัด token และกันความลับ) | `node_modules`, `.venv`/`venv`, `__pycache__`, `dist`, `build`, `.next`, `coverage`, `*.min.js`/`*.min.css`/`*.map`, lock files (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `poetry.lock`, `uv.lock`), `.env` ทุกแบบยกเว้น `.env.example`, `*.pem`, `*.key` — เพิ่มตาม stack ได้ผ่าน `/project-starter` (ดู [TOKEN-SAVING.md](TOKEN-SAVING.md)) |
 
 - **ไม่บล็อก:** `git status`, `git diff`, `git log`, `git show` (ใช้แบบ `cd` เข้าโฟลเดอร์ ไม่ใช้ `-C`)
+- **บล็อกแม้จะแค่อ่าน:** `git branch` (ดูรายชื่อ), `git stash list`, `git tag -l` เพราะ deny จับจากคำนำหน้าคำสั่ง — agent ดูชื่อ branch จาก `git status` แทน
 - คำสั่งประกอบ เช่น `cd src && git commit` ถูกบล็อกด้วย
 - **ข้อจำกัด:** deny จับจากข้อความคำสั่ง ไม่ใช่ทุกทางที่เรียกโปรแกรมได้ (เช่น เรียกผ่านสคริปต์อื่น) จึงเป็นรั้วกันพลาด ไม่ใช่ระบบความปลอดภัย ส่วนที่เหลือมี CORE-RULES ข้อ 4–5 ช่วยกันอีกชั้น
+- `Read` deny บล็อกการแก้ไฟล์เหล่านั้นด้วย (เช่น agent สร้าง `.env` ให้ไม่ได้ ต้องสร้างเอง) และ `.claudeignore` **ไม่มีผล** ใน Claude Code
 - การบล็อกนี้มีผลกับตัวโฟลเดอร์ `agents-skills` ด้วย ถ้าเปิดในโฟลเดอร์นี้ คุณเป็นคน commit เองเสมอ
 
 ---
@@ -78,9 +83,12 @@
 | คำสั่ง | ใช้เมื่อ |
 |---|---|
 | `/new-project` | ในโฟลเดอร์ว่าง เพื่อคัดลอก template และตั้งค่าโปรเจกต์ในขั้นตอนเดียว (skill ระดับเครื่อง) |
-| `/project-starter` | หลังคัดลอก template เข้าโปรเจกต์ใหม่ หรือเมื่อต้องการอัปเดตภาพรวม / stack |
-| `/review-against-standards` | ก่อน commit หรือเมื่ออยากให้ตรวจโค้ดตามมาตรฐาน (รายงานอย่างเดียว ไม่แก้เอง) |
+| `/project-starter` | หลังคัดลอก template เข้าโปรเจกต์ใหม่ หรือเมื่อต้องการอัปเดตภาพรวม / stack (เรียกเองเท่านั้น) |
+| `/review-against-standards` | ก่อน commit หรือเมื่ออยากให้ตรวจโค้ดตามมาตรฐาน (รายงานอย่างเดียว ไม่แก้เอง, เรียกเองเท่านั้น) |
 | `/record-lesson` | หลังแก้ทางหรือสอน agent เพื่อบันทึกบทเรียนที่ใช้ซ้ำได้ |
+| `/sync-template` | ในโปรเจกต์ที่สร้างไปแล้ว เพื่อดึงกฎ / rules / skills ใหม่จาก template (แสดงรายการและถามก่อนเปลี่ยน, เรียกเองเท่านั้น) |
+
+> **ใช้ร่วมกับ plugin อื่น (เช่น superpowers):** ถ้า plugin สั่งให้ commit หรือสร้าง branch/worktree agent จะข้ามขั้นนั้นแล้วแจ้งว่า "ถึงจุดที่ควร commit" ตาม CORE-RULES ข้อ 4 — คุณ commit เอง
 
 ---
 
@@ -90,4 +98,5 @@
 - **`CLAUDE.md` สั้น + rules แยกตามชนิดไฟล์:** ถ้ารวมทุกอย่างไว้ไฟล์เดียว กฎยิ่งยาว agent ยิ่งทำตามได้น้อยลง การแบ่งชั้นทำให้โหลดเฉพาะสิ่งที่เกี่ยวกับงานตรงหน้า
 - **rule มีเนื้อหาจริงแบบสั้น ไม่ใช่แค่ตัวชี้:** ถ้า rule แค่ชี้ไปไฟล์ใหญ่ agent ต้องอ่าน handbook 500–900 บรรทัดเพื่อหา checklist 10 ข้อ ซึ่งสิ้นเปลืองและมักถูกข้าม การใส่ checklist/สรุปไว้ใน rule ทำให้กฎอยู่ตรงหน้า agent ทันที แลกกับต้อง sync เมื่อแก้ต้นฉบับ
 - **handbook เปิดอ่านเมื่อต้องการตัวอย่าง:** 17,000 บรรทัดใหญ่เกินกว่าจะโหลดทุกครั้ง
+- **ประหยัด token หลายชั้น:** บล็อกการอ่านโฟลเดอร์ใหญ่ใน `settings.json` (บังคับจริง) + CORE-RULES ข้อ 8 (นิสัยของ agent) + Compact instructions + คู่มือ [TOKEN-SAVING.md](TOKEN-SAVING.md) (นิสัยของผู้ใช้)
 - **`settings.json` ไฟล์เดียว:** กฎใน markdown เป็นแค่คำแนะนำ ส่วน deny คือสิ่งที่ Claude Code บังคับใช้จริง จึงใช้กับกฎที่ห้ามพลาด (Git / ฐานข้อมูล) โดยไม่ต้องมีสคริปต์

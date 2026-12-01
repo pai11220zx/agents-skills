@@ -32,9 +32,10 @@
 - **กฎเหล็ก:** [MainDocs/CORE-RULES.md](MainDocs/CORE-RULES.md)
 - **กฎเขียนโค้ด:** [DeMorgansLaws.md](MainDocs/DeMorgansLaws.md), [NamingAndStructureGuide.md](MainDocs/NamingAndStructureGuide.md), [REFACTORCODE.md](MainDocs/REFACTORCODE.md)
 - **Tech Stack ที่อนุญาต:** [MainDocs/TECHSTACK.md](MainDocs/TECHSTACK.md)
-- **คู่มือ Good Code / Bad Code:** [MainDocs/good-code-bad-code-handbook/](MainDocs/good-code-bad-code-handbook/README.md) (เช็กลิสต์รวม: [CHECKLIST.md](MainDocs/good-code-bad-code-handbook/CHECKLIST.md))
+- **คู่มือ Good Code / Bad Code:** [MainDocs/good-code-bad-code-handbook/](MainDocs/good-code-bad-code-handbook/README.md) (checklist ที่ใช้จริงของแต่ละภาษาอยู่ใน `.claude/rules/stack/`)
 - **คู่มือใช้งาน template:** [MainDocs/README.md](MainDocs/README.md)
-- **Skills:** `/project-starter`, `/review-against-standards`, `/record-lesson`
+- **คู่มือประหยัด token:** [MainDocs/TOKEN-SAVING.md](MainDocs/TOKEN-SAVING.md)
+- **Skills:** `/project-starter`, `/review-against-standards`, `/record-lesson`, `/sync-template`
 
 ---
 
@@ -54,7 +55,12 @@
 
 ---
 
-## 5. สถานะล่าสุด (Current Status)
+## 5. Compact instructions
+เมื่อสรุปบทสนทนา (`/compact` หรือ auto-compact) ให้เก็บไว้เสมอ: งานที่กำลังทำและขั้นถัดไป, ไฟล์ที่แก้ไปแล้วและที่กำลังแก้, การตัดสินใจ/ข้อตกลงกับผู้ใช้ และคำสั่งเทสที่ล้มเหลวพร้อมสาเหตุ — ตัดทิ้งได้: output ยาวของคำสั่ง, เนื้อหาไฟล์ที่อ่านแล้ว (อ่านใหม่ได้), ทางเลือกที่ถูกปัดตกแล้ว
+
+---
+
+## 6. สถานะล่าสุด (Current Status)
 - **อัปเดตล่าสุด:** [YYYY-MM-DD]
 - **เสร็จแล้ว:**
   - [ ] ตั้งค่าโปรเจกต์ด้วย `/project-starter`

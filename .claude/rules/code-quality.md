@@ -4,7 +4,7 @@ paths:
 ---
 # คุณภาพโค้ดทั่วไป (ทุกภาษา)
 
-> สรุปข้อบังคับจาก MainDocs (ต้นฉบับ) — ถ้าแก้ไฟล์ต้นฉบับ ต้องอัปเดตสรุปนี้ให้ตรงกัน
+> สรุปข้อบังคับจาก MainDocs (ต้นฉบับ) — ถ้าแก้ไฟล์ต้นฉบับ ต้องอัปเดตสรุปนี้ให้ตรงกัน · **sync ล่าสุด: 2026-12-01**
 > ต้องการตัวอย่างเต็ม: [DeMorgansLaws.md](../../MainDocs/DeMorgansLaws.md) · [NamingAndStructureGuide.md](../../MainDocs/NamingAndStructureGuide.md) · [REFACTORCODE.md](../../MainDocs/REFACTORCODE.md)
 
 ## เงื่อนไขและ Flow ([DeMorgansLaws.md](../../MainDocs/DeMorgansLaws.md))
