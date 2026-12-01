@@ -14,10 +14,13 @@ disable-model-invocation: true
 ## ขั้นที่ 1: ตรวจก่อนคัดลอก (ห้ามข้าม)
 
 1. ถ้าไม่มีโฟลเดอร์ `C:\agents-skills` หรือไม่มีไฟล์ `C:\agents-skills\CLAUDE.md` ให้ถามผู้ใช้ว่า template อยู่ที่ไหน แล้วใช้ path นั้นแทนตลอดขั้นตอน
-2. ถ้าปลายทางคือตัว template เอง (path เดียวกับ template) ให้ **หยุด** และบอกว่าต้องเปิดโฟลเดอร์โปรเจกต์ใหม่ก่อน
-3. แสดงรายการไฟล์และโฟลเดอร์ที่มีอยู่แล้วในปลายทาง (รวมไฟล์ที่ขึ้นต้นด้วยจุด)
-   - **ว่าง:** ไปขั้นที่ 2 ได้เลย
-   - **มีไฟล์ชื่อซ้ำกับ template** (`CLAUDE.md`, `GLOSSARY.md`, `LESSONS-LEARNED.md`, `.gitignore`, `.claude/`, `MainDocs/`, `docs/sql/`): แจ้งรายชื่อ แล้วถามว่าจะ (ก) ข้ามไฟล์ที่ซ้ำ หรือ (ข) ยกเลิก — **ห้ามเขียนทับเด็ดขาด**
+2. **ปลายทาง = โฟลเดอร์ที่ผู้ใช้เปิด Claude Code อยู่** ถ้าเป็นตัว template เอง (path เดียวกับ template หรือมี `MainDocs/global-skills/`) ให้ **หยุด** และบอกว่าต้องเปิดโฟลเดอร์โปรเจกต์ใหม่ก่อน
+3. แสดงรายการไฟล์และโฟลเดอร์ที่มีอยู่แล้วในปลายทาง (รวมไฟล์ที่ขึ้นต้นด้วยจุด) แล้วถาม **คำถามเดียว** ตามกรณี:
+   - **ว่าง:** ไปขั้นที่ 2 ได้เลย ไม่ต้องถาม
+   - **มีไฟล์ชื่อซ้ำกับ template** (`CLAUDE.md`, `GLOSSARY.md`, `LESSONS-LEARNED.md`, `.gitignore`, `.claude/`, `MainDocs/`, `docs/sql/`): แจ้งรายชื่อ แล้วถามว่าจะ (ก) ใส่ template โดยไม่เขียนทับไฟล์เดิม (แนะนำ) หรือ (ข) ยกเลิก — **ห้ามเขียนทับเด็ดขาด** ถ้าเลือก (ก):
+     - `CLAUDE.md` เดิม: ไม่คัดลอกทับ — ขั้นที่ 0 ของ project-starter จะเสนอ **รวม** import และหัวข้อของ template ต่อท้ายไฟล์เดิม (ถ้าข้ามโดยไม่รวม กฎของ template จะไม่ถูกโหลด)
+     - `.gitignore` เดิม: ไม่คัดลอกทับ — ต่อท้ายเฉพาะบรรทัดของ template ที่ไฟล์เดิมยังไม่มี
+     - ไฟล์/โฟลเดอร์ซ้ำอื่นๆ: ข้าม (ไฟล์ข้างในที่ยังไม่มีให้คัดลอกเพิ่มได้)
    - **มีไฟล์อื่นแต่ไม่ซ้ำ:** แจ้งว่าจะเพิ่มไฟล์ template เข้าไปโดยไม่แตะไฟล์เดิม แล้วถามยืนยัน
 
 ## ขั้นที่ 2: คัดลอก
@@ -28,16 +31,24 @@ disable-model-invocation: true
 - `MainDocs/global-skills/` (ต้นฉบับของ skill นี้ ไม่ต้องไปอยู่ในทุกโปรเจกต์)
 - ไฟล์ที่ผู้ใช้เลือกข้ามในขั้นที่ 1
 
-ตัวอย่างคำสั่ง (PowerShell) สำหรับปลายทางที่ว่าง — ใช้ path แบบเต็มเสมอ ไม่พึ่ง `.`:
+ตัวอย่างคำสั่ง (PowerShell) — ใช้ path แบบเต็มเสมอ และคัดลอกทีละไฟล์โดย **ข้ามไฟล์ที่มีอยู่แล้ว** (จึงปลอดภัยทั้งกรณีปลายทางว่างและไม่ว่าง):
 
 ```powershell
 $template = 'C:\agents-skills'
 $dest = (Get-Location).Path   # โฟลเดอร์โปรเจกต์ที่เปิดอยู่ — ตรวจแล้วในขั้นที่ 1 ว่าไม่ใช่ $template
-Get-ChildItem -LiteralPath $template -Force | Where-Object { $_.Name -ne '.git' } |
-  Copy-Item -Destination $dest -Recurse
-Remove-Item -LiteralPath (Join-Path $dest 'MainDocs\global-skills') -Recurse -Force -ErrorAction SilentlyContinue
-Remove-Item -LiteralPath (Join-Path $dest '.claude\settings.local.json') -Force -ErrorAction SilentlyContinue
+$skipDirs = @('.git', 'MainDocs\global-skills')
+Get-ChildItem -LiteralPath $template -Recurse -File -Force | ForEach-Object {
+  $rel = $_.FullName.Substring($template.Length + 1)
+  if ($skipDirs | Where-Object { $rel -eq $_ -or $rel.StartsWith("$_\") }) { return }
+  if ($rel -eq '.claude\settings.local.json') { return }
+  $target = Join-Path $dest $rel
+  if (Test-Path -LiteralPath $target) { "SKIP (มีอยู่แล้ว): $rel"; return }
+  New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
+  Copy-Item -LiteralPath $_.FullName -Destination $target
+}
 ```
+
+หลังคัดลอก ถ้ามี `.gitignore` เดิม ให้ต่อท้ายบรรทัดของ template ที่ยังขาดตามที่ผู้ใช้เลือกในขั้นที่ 1
 
 ## ขั้นที่ 3: ตรวจว่าคัดลอกครบ
 
@@ -51,4 +62,4 @@ Remove-Item -LiteralPath (Join-Path $dest '.claude\settings.local.json') -Force 
 
 ## ขั้นที่ 5: ปิดงาน
 
-หลังสรุปของ project-starter (ซึ่งเตือนเรื่อง `git init` แล้ว) ให้บอกเพิ่มเพียงข้อเดียว: **ปิดแล้วเปิด session ใหม่** ในโฟลเดอร์นี้หนึ่งครั้ง เพื่อให้ Claude Code โหลด `CLAUDE.md`, rules และการบล็อกคำสั่งใน `.claude/settings.json` ครบ
+หลังสรุปของ project-starter (ซึ่งเตือนเรื่อง `git init` แล้ว) ให้บอกเพิ่มเพียงข้อเดียว: **ปิดแล้วเปิด session ใหม่** ในโฟลเดอร์นี้หนึ่งครั้ง เพื่อให้ Claude Code โหลด `CLAUDE.md`, rules และการบล็อกคำสั่งใน `.claude/settings.json` ครบ (สำหรับมือใหม่ ให้พูดว่า "ปิดหน้าต่างแชตนี้ แล้วเปิด Claude Code ในโฟลเดอร์นี้ใหม่อีกครั้ง จากนั้นบอกได้เลยว่าอยากให้เริ่มทำอะไร")

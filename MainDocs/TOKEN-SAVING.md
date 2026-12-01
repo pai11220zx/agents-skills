@@ -23,18 +23,18 @@
 
 ## 2. Read deny ตาม stack (ให้ `/project-starter` เสนอเพิ่ม)
 
-| Stack | กฎที่เพิ่ม |
+| ใช้เมื่อ (track / ฐานข้อมูล / เครื่องมือ) | กฎที่เพิ่ม |
 |---|---|
-| Rust | `Read(./**/target/**/*)` |
-| Java / Kotlin | `Read(./**/target/**/*)`, `Read(./**/.gradle/**/*)`, `Read(./**/out/**/*)` |
-| C# / .NET | `Read(./**/bin/**/*)`, `Read(./**/obj/**/*)` |
-| PHP / Laravel | `Read(./**/vendor/**/*)`, `Read(./**/composer.lock)`, `Read(./**/storage/framework/**/*)` |
-| Go | `Read(./**/go.sum)` |
-| Next.js / Vite | `Read(./**/.turbo/**/*)`, `Read(./**/.vite/**/*)`, `Read(./**/out/**/*)` |
-| Python | `Read(./**/.pytest_cache/**/*)`, `Read(./**/.mypy_cache/**/*)`, `Read(./**/.ruff_cache/**/*)` |
-| Django | `Read(./**/staticfiles/**/*)` |
+| Rust (20) | `Read(./**/target/**/*)` |
+| Java (15) / Kotlin (16) | `Read(./**/target/**/*)`, `Read(./**/.gradle/**/*)`, `Read(./**/out/**/*)` |
+| C# (19) | `Read(./**/bin/**/*)`, `Read(./**/obj/**/*)` |
+| PHP (13) / Laravel (14) | `Read(./**/vendor/**/*)`, `Read(./**/composer.lock)`, `Read(./**/storage/framework/**/*)` |
+| Go (25) | `Read(./**/go.sum)` |
+| Next.js (07) หรือคำสั่งรันมี `vite` (React 05 / Vue 06 ที่ใช้ Vite) | `Read(./**/.turbo/**/*)`, `Read(./**/.vite/**/*)`, `Read(./**/out/**/*)` |
+| Python (12), FastAPI (23), Django (24) | `Read(./**/.pytest_cache/**/*)`, `Read(./**/.mypy_cache/**/*)`, `Read(./**/.ruff_cache/**/*)` |
+| Django (24) | `Read(./**/staticfiles/**/*)` |
 | SQLite (ฐานข้อมูล) | `Read(./**/*.db)`, `Read(./**/*.sqlite)`, `Read(./**/*.sqlite3)` (ไฟล์ binary อ่านไปก็ไม่ได้ประโยชน์ ให้ดูข้อมูลผ่าน SQL ที่ผู้ใช้รัน) |
-| ข้อมูลขนาดใหญ่ | `Read(./data/raw/**/*)` หรือ path ของไฟล์ CSV/log ขนาดใหญ่ในโปรเจกต์ |
+| ผู้ใช้บอกว่ามีข้อมูลดิบ/log ขนาดใหญ่ | `Read(./data/raw/**/*)` หรือ path ของไฟล์ CSV/log ขนาดใหญ่ในโปรเจกต์ |
 
 **รูปแบบ path:** `./**/ชื่อ/**/*` = โฟลเดอร์นั้นทุกระดับใต้โปรเจกต์ (ลงท้าย `/**/*` เพื่อให้ยัง `ls` ดูชื่อโฟลเดอร์ได้) · deny ชนะ allow เสมอ จึงยกเว้นบางไฟล์ไม่ได้
 
