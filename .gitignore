@@ -1,0 +1,32 @@
+# Environment & Secrets (ห้ามขึ้น Git เด็ดขาด)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials*.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / TypeScript / Tailwind / Build
+node_modules/
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
